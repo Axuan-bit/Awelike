@@ -1,13 +1,1 @@
-#!/bin/sh
-# 编一个没签名的安装包：build/AweLike.ipa
-# 需要 Xcode 27 以上和 xcodegen（本地：brew install xcodegen；云端见 .github/workflows/build.yml）
-set -e
-cd "$(dirname "$0")/.."
-xcodegen generate -q
-xcodebuild -project AweLike.xcodeproj -scheme AweLike -configuration Release -destination "generic/platform=iOS" \
-  -derivedDataPath build/derived CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO -quiet build
-rm -rf build/Payload build/AweLike.ipa
-mkdir build/Payload
-cp -R build/derived/Build/Products/Release-iphoneos/AweLike.app build/Payload/
-(cd build && zip -qry AweLike.ipa Payload && rm -r Payload)
-echo "build/AweLike.ipa"
+IyEvYmluL3NoCiMg57yW5LiA5Liq5rKh562+5ZCN55qE5a6J6KOF5YyF77yaYnVpbGQvQXdlTGlrZS5pcGEKIyDpnIDopoEgWGNvZGUgMjcg5Lul5LiK5ZKMIHhjb2RlZ2Vu77yI5pys5Zyw77yaYnJldyBpbnN0YWxsIHhjb2RlZ2Vu77yb5LqR56uv6KeBIC5naXRodWIvd29ya2Zsb3dzL2J1aWxkLnltbO+8iQpzZXQgLWUKY2QgIiQoZGlybmFtZSAiJDAiKS8uLiIKeGNvZGVnZW4gZ2VuZXJhdGUgLXEKeGNvZGVidWlsZCAtcHJvamVjdCBBd2VMaWtlLnhjb2RlcHJvaiAtc2NoZW1lIEF3ZUxpa2UgLWNvbmZpZ3VyYXRpb24gUmVsZWFzZSAtZGVzdGluYXRpb24gImdlbmVyaWMvcGxhdGZvcm09aU9TIiBcCiAgLWRlcml2ZWREYXRhUGF0aCBidWlsZC9kZXJpdmVkIENPREVfU0lHTklOR19BTExPV0VEPU5PIENPTVBJTEVSX0lOREVYX1NUT1JFX0VOQUJMRT1OTyAtcXVpZXQgYnVpbGQKcm0gLXJmIGJ1aWxkL1BheWxvYWQgYnVpbGQvQXdlTGlrZS5pcGEKbWtkaXIgYnVpbGQvUGF5bG9hZApjcCAtUiBidWlsZC9kZXJpdmVkL0J1aWxkL1Byb2R1Y3RzL1JlbGVhc2UtaXBob25lb3MvQXdlTGlrZS5hcHAgYnVpbGQvUGF5bG9hZC8KKGNkIGJ1aWxkICYmIHppcCAtcXJ5IEF3ZUxpa2UuaXBhIFBheWxvYWQgJiYgcm0gLXIgUGF5bG9hZCkKZWNobyAiYnVpbGQvQXdlTGlrZS5pcGEiCiMgMjAyNi0xMi0zMCDph43ot5Hop6blj5HvvJrkuIrmrKEgcnVubmVyIOayoeaKouWIsAo=
